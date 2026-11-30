@@ -67,8 +67,8 @@ body {
 
 .astryx-chat-composer .astryx-chat-composer-input,
 .astryx-chat-composer .astryx-chat-composer-input [role="textbox"] {
-  min-height: 88px;
-  padding-block: 4px;
+  min-height: 56px;
+  padding-block: 2px;
 }
 
 .shihao-chat-column {
@@ -92,4 +92,17 @@ body {
 .astryx-chat-message-bubble[data-sender="user"][data-variant="filled"] {
   background: color-mix(in oklab, var(--color-accent, #3964fe) 14%, white);
   color: var(--color-text-primary, #0f1115);
+  border-radius: 999px;
+  padding-block: 8px;
+  padding-inline: 16px;
+  min-width: 3rem;
+  max-width: min(85%, 36rem);
+}
+
+.shihao-message-actions {
+  opacity: 1;
+}
+
+.shihao-message-actions[data-dimmed="true"] {
+  opacity: 0.72;
 }

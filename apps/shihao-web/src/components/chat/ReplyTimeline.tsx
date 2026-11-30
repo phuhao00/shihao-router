@@ -23,6 +23,7 @@ export function ReplyTimeline({
   hasAnswer: boolean;
 }) {
   const [open, setOpen] = useState(true);
+  const [userToggled, setUserToggled] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const thinkingActive = streaming && Boolean(reasoning) && !hasAnswer;
   const hasTimeline = Boolean(reasoning?.trim()) || toolSteps.length > 0;
@@ -33,6 +34,15 @@ export function ReplyTimeline({
     const timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
     return () => window.clearInterval(timer);
   }, [thinkingActive]);
+
+  useEffect(() => {
+    if (userToggled) return;
+    if (streaming && !hasAnswer) {
+      setOpen(true);
+      return;
+    }
+    if (hasAnswer) setOpen(false);
+  }, [streaming, hasAnswer, userToggled]);
 
   if (!hasTimeline) return null;
 
@@ -53,7 +63,10 @@ export function ReplyTimeline({
   return (
     <Collapsible
       isOpen={open}
-      onOpenChange={setOpen}
+      onOpenChange={(next) => {
+        setUserToggled(true);
+        setOpen(next);
+      }}
       trigger={
         <Text weight="semibold" size="sm">
           {title}

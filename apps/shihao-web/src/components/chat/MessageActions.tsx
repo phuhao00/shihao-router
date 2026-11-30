@@ -15,7 +15,8 @@ export function MessageActions({
       gap={1}
       vAlign="center"
       wrap="wrap"
-      style={alwaysShow ? undefined : { opacity: 0.85 }}
+      className="shihao-message-actions"
+      data-dimmed={alwaysShow ? undefined : "true"}
     >
       {children}
     </HStack>

@@ -61,7 +61,7 @@ export function ChatComposer({
       onStop={onStop}
       isStopShown={busy}
       isDisabled={false}
-      density="spacious"
+      density="balanced"
       elevation="low"
       status={status}
       input={<ChatComposerInput handleRef={inputRef} maxRows={6} />}

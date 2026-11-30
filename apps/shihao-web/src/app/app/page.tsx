@@ -10,7 +10,6 @@ import {
 } from "@astryxdesign/core/Chat";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
-import { Center } from "@astryxdesign/core/Center";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack } from "@astryxdesign/core/HStack";
 import { IconButton } from "@astryxdesign/core/IconButton";
@@ -639,6 +638,19 @@ export default function ChatPage() {
             icon={<CreditCardIcon width={16} height={16} />}
           />
           <SideNavItem label="设置" href="/app/account" icon="wrench" />
+          <Button
+            label="退出登录"
+            variant="ghost"
+            size="sm"
+            width="100%"
+            onClick={() => {
+              void (async () => {
+                await fetch("/api/auth/logout", { method: "POST" });
+                localStorage.removeItem("shihao_virtual_key");
+                window.location.href = "/";
+              })();
+            }}
+          />
         </VStack>
       }
     >
@@ -684,8 +696,8 @@ export default function ChatPage() {
   );
 
   const welcomeEmpty = (
-    <Center axis="both" height="100%" padding={5} width="100%">
-      <VStack gap={4} hAlign="center" width="100%" maxWidth={720}>
+    <VStack gap={0} height="100%" width="100%" vAlign="end" hAlign="center" padding={5} paddingBlockEnd={6}>
+      <VStack gap={4} hAlign="center" width="100%" maxWidth={720} paddingBlockEnd={4}>
         <Heading level={1} justify="center">
           今天有什么可以帮到你？
         </Heading>
@@ -703,7 +715,7 @@ export default function ChatPage() {
           ))}
         </HStack>
       </VStack>
-    </Center>
+    </VStack>
   );
 
   const dockedComposer = (
@@ -882,12 +894,12 @@ export default function ChatPage() {
       ) : null}
       <VStack gap={0} height="100%" minHeight={0}>
         <ChatLayout
-          density="spacious"
+          density="balanced"
           emptyState={showWelcome ? welcomeEmpty : undefined}
           composer={dockedComposer}
         >
           {showWelcome ? null : (
-            <ChatMessageList isStreaming={busy} align="bottom" density="spacious" gap={4}>
+            <ChatMessageList isStreaming={busy} align="bottom" density="balanced" gap={3}>
               {messageRows}
             </ChatMessageList>
           )}
