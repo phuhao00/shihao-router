@@ -44,6 +44,26 @@ model_list:
       model: "openai/*"
       api_key: os.environ/OPENAI_API_KEY
 
+  # ---------- DashScope / 通义千问 ----------
+  - model_name: "dashscope/*"
+    litellm_params:
+      model: "dashscope/*"
+      api_key: os.environ/DASHSCOPE_API_KEY
+  - model_name: "qwen_ai_platform/*"
+    litellm_params:
+      model: "qwen_ai_platform/*"
+      api_key: os.environ/DASHSCOPE_API_KEY
+  - model_name: "qwencloud/*"
+    litellm_params:
+      model: "qwencloud/*"
+      api_key: os.environ/DASHSCOPE_API_KEY
+
+  # ---------- DeepSeek ----------
+  - model_name: "deepseek/*"
+    litellm_params:
+      model: "deepseek/*"
+      api_key: os.environ/DEEPSEEK_API_KEY
+
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
 

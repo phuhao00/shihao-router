@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 
 const navButtonLook = [
-  "relative h-[34px] gap-2.5 px-2.5 py-0 text-[13px] font-medium text-sidebar-foreground/70 no-underline transition-colors",
+  "relative h-[34px] gap-2.5 px-2.5 py-0 text-[13px] font-medium text-sidebar-foreground/75 no-underline transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
   "max-md:min-h-11 [&_svg]:size-[18px]",
-  "data-active:before:absolute data-active:before:inset-y-1.5 data-active:before:left-0 data-active:before:w-[3px] data-active:before:rounded-r-full data-active:before:bg-sidebar-primary",
+  "data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:before:absolute data-active:before:inset-y-1.5 data-active:before:left-0 data-active:before:w-[3px] data-active:before:rounded-r-sm data-active:before:bg-sidebar-primary",
 ].join(" ");
 
 export const navMenuButtonClassName = [
@@ -20,7 +20,7 @@ export const navMenuSubClassName = "my-0.5 translate-x-0 gap-0.5 px-0 pl-3";
 
 export const navMenuClassName = "gap-0.5";
 
-export const shellSidebarClassName = "border-sidebar-border ease-in-out";
+export const shellSidebarClassName = "border-sidebar-border bg-sidebar ease-in-out";
 
 export const sidebarProviderClassName = "[&_[data-slot=sidebar-gap]]:ease-in-out";
 

@@ -1,0 +1,25 @@
+{
+  "name": "shihao",
+  "like": "neutral",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "accent",
+      "value": "#3964fe",
+      "source": "dial"
+    },
+    {
+      "thing": "neutral",
+      "value": "#f9fafb",
+      "source": "dial"
+    },
+    {
+      "thing": "--color-text-primary",
+      "value": "#0f1115",
+      "source": "token",
+      "mode": "light"
+    }
+  ],
+  "lifted": [],
+  "palette": "a2b3adbccf58d4df8f8a68509acc8873950f0b84227436ed8edf0416c8b538c4"
+}

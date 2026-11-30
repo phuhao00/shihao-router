@@ -1,0 +1,95 @@
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "../themes/shihao/shihao.css";
+@import "../themes/shihao/shihao.fonts.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-family-body, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  background: var(--color-background-body, #f9fafb);
+  color: var(--color-text-primary, #0f1115);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent, #3964fe) 30%, white);
+}
+
+.markdown-body {
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.markdown-body p {
+  margin: 0 0 0.75em;
+}
+
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body pre {
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-radius: var(--radius-element, 8px);
+  background: var(--color-background-surface-secondary, #f1f3f5);
+  font-size: 13px;
+}
+
+.markdown-body code {
+  font-family: var(--font-family-mono, ui-monospace, Menlo, Monaco, Consolas, monospace);
+  font-size: 0.92em;
+}
+
+.markdown-body :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--color-background-surface-secondary, #f1f3f5);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 0.75em;
+  padding-inline-start: 1.25em;
+}
+
+.markdown-body a {
+  color: var(--color-text-accent, #274ad6);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.astryx-chat-composer .astryx-chat-composer-input,
+.astryx-chat-composer .astryx-chat-composer-input [role="textbox"] {
+  min-height: 88px;
+  padding-block: 4px;
+}
+
+.shihao-chat-column {
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.shihao-chat-header {
+  border-bottom: 1px solid color-mix(in oklab, var(--color-border, #d4d4d4) 80%, transparent);
+  background: color-mix(in oklab, var(--color-background-surface, #fff) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.astryx-chat-layout .astryx-chat-message-list {
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.astryx-chat-message-bubble[data-sender="user"][data-variant="filled"] {
+  background: color-mix(in oklab, var(--color-accent, #3964fe) 14%, white);
+  color: var(--color-text-primary, #0f1115);
+}

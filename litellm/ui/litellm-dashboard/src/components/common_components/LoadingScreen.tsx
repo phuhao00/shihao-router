@@ -7,7 +7,9 @@ export default function LoadingScreen() {
   const { t } = useTranslation();
   return (
     <div className={cx("h-screen", "flex items-center justify-center gap-4")}>
-      <div className="text-lg font-medium py-2 pr-4 border-r border-r-gray-200">{productNames.liteLLMWithLogo}</div>
+      <div className="font-brand text-lg font-semibold tracking-tight py-2 pr-4 border-r border-border">
+        {productNames.liteLLMWithLogo}
+      </div>
 
       <div className="flex items-center justify-center gap-2">
         <UiLoadingSpinner className="size-4" />

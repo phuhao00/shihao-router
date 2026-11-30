@@ -8781,7 +8781,7 @@
         "telemetry": "Telemetry",
         "customers": "$t(customerPortal.entities.organizations)"
       },
-      "homeLink": "LiteLLM home"
+      "homeLink": "Shihao Router home"
     },
     "pageDescriptions": {
       "home": "Usage at a glance, recent launches and blog updates",
@@ -9167,10 +9167,10 @@
     },
     "form": {
       "title": "Login",
-      "subtitle": "Access your LiteLLM Admin UI.",
+      "subtitle": "Sign in to Shihao Router.",
       "defaultCredentials": {
         "title": "Default Credentials",
-        "body": "By default, Username is <username/> and Password is your set LiteLLM Proxy<masterkey/>.",
+        "body": "By default, Username is <username/> and Password is your Shihao Router <masterkey/>.",
         "help": "Need to set UI credentials or SSO? <docs>Check the documentation</docs>."
       },
       "worker": {

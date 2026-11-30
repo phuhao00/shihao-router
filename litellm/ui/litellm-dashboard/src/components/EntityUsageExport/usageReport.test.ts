@@ -240,7 +240,7 @@ describe("printUsageReport", () => {
   };
 
   it("names the saved file after the report while the print dialog is open", () => {
-    document.title = "LiteLLM Dashboard";
+    document.title = "Shihao Router";
     const titles: string[] = [];
     const append = document.body.appendChild;
     vi.spyOn(document.body, "appendChild").mockImplementation(<T extends Node>(node: T): T => {
@@ -254,7 +254,7 @@ describe("printUsageReport", () => {
     printUsageReport("<title>report</title>", "Usage report", "team_usage_daily_2025-10-01_2025-10-31");
 
     expect(titles).toEqual(["team_usage_daily_2025-10-01_2025-10-31"]);
-    expect(document.title).toBe("LiteLLM Dashboard");
+    expect(document.title).toBe("Shihao Router");
   });
 
   it("prints the report from a hidden frame", () => {

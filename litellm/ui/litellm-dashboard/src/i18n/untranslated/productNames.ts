@@ -1,8 +1,8 @@
 export const productNames = {
-  liteLLM: "LiteLLM",
-  liteLLMWithLogo: "🚅 LiteLLM",
-  liteLLMProxy: "LiteLLM Proxy",
-  liteLLMMcpOAuth: "LiteLLM MCP OAuth",
+  liteLLM: "Shihao Router",
+  liteLLMWithLogo: "Shihao Router",
+  liteLLMProxy: "Shihao Router Proxy",
+  liteLLMMcpOAuth: "Shihao Router MCP OAuth",
   moyai: "Moyai",
   lens: "Lens",
   playground: "Playground",

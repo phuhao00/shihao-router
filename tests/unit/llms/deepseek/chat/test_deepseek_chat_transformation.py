@@ -135,23 +135,30 @@ def _function_tool(name: str) -> dict:
     }
 
 
-def test_drop_unsupported_tools_keeps_function_tools_only():
+def test_drop_unsupported_tools_keeps_function_and_deepseek_tools():
     optional_params = {
         "tools": [
             _function_tool("shell"),
             {"type": "namespace", "name": "container.exec"},
             _function_tool("apply_patch"),
+            {"type": "deepseek_web_search", "name": "deepseek_web_search"},
+            {"type": "deepseek_read_url", "name": "deepseek_read_url"},
         ],
         "tool_choice": "auto",
     }
 
     result = DeepSeekChatConfig.drop_unsupported_tools(optional_params)
 
-    assert [tool["function"]["name"] for tool in result["tools"]] == [
+    assert [tool.get("type") for tool in result["tools"]] == [
+        "function",
+        "function",
+        "deepseek_web_search",
+        "deepseek_read_url",
+    ]
+    assert [tool["function"]["name"] for tool in result["tools"] if tool.get("type") == "function"] == [
         "shell",
         "apply_patch",
     ]
-    assert all(tool["type"] == "function" for tool in result["tools"])
     assert result["tool_choice"] == "auto"
 
 

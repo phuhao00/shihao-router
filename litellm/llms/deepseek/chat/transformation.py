@@ -76,8 +76,15 @@ class DeepSeekChatConfig(OpenAIGPTConfig):
     def get_supported_openai_params(self, model: str) -> list[str]:
         """
         DeepSeek reasoner models support thinking parameter.
+        Chatbot / harness主对话 also uses safety_check and title.
         """
-        return [*super().get_supported_openai_params(model), "thinking", "reasoning_effort"]
+        return [
+            *super().get_supported_openai_params(model),
+            "thinking",
+            "reasoning_effort",
+            "safety_check",
+            "title",
+        ]
 
     def hosted_mcp_tool_handling(self, model: str) -> HostedMcpToolHandling:
         return "drops"
@@ -292,9 +299,14 @@ class DeepSeekChatConfig(OpenAIGPTConfig):
             return optional_params
         sent_tools: Final[tuple[object, ...]] = tuple(tools)
 
-        def _is_function_tool(tool: object) -> bool:
+        def _is_kept_tool(tool: object) -> bool:
             fields: Final = _getter_of(tool, dict)
-            return fields is not None and fields.get("type") == "function"
+            if fields is None:
+                return False
+            tool_type: Final = fields.get("type")
+            if tool_type == "function":
+                return True
+            return isinstance(tool_type, str) and tool_type.startswith("deepseek_")
 
         def _get_function_tool_name(tool: object) -> str | None:
             fields: Final = _getter_of(tool, dict)
@@ -318,31 +330,31 @@ class DeepSeekChatConfig(OpenAIGPTConfig):
             name: Final = function.get("name")
             return isinstance(name, str) and name in function_tool_names
 
-        function_tools: Final = [tool for tool in sent_tools if _is_function_tool(tool)]
-        if len(function_tools) == len(sent_tools):
+        kept_tools: Final = [tool for tool in sent_tools if _is_kept_tool(tool)]
+        if len(kept_tools) == len(sent_tools):
             return optional_params
 
         dropped_types: Final = sorted(
             {
                 type(tool).__name__ if fields is None else str(fields.get("type"))
                 for tool, fields in ((tool, _getter_of(tool, dict)) for tool in sent_tools)
-                if not _is_function_tool(tool)
+                if not _is_kept_tool(tool)
             }
         )
         litellm.verbose_logger.warning(
-            "DeepSeek chat completions only supports function tools; dropping "
+            "DeepSeek chat completions only supports function and deepseek_* tools; dropping "
             "unsupported tool type(s) %s before sending the request",
             dropped_types,
         )
 
         cleaned = {k: v for k, v in optional_params.items() if k != "tools"}
-        if function_tools:
+        if kept_tools:
             function_tool_names: Final = {
-                name for tool in function_tools for name in (_get_function_tool_name(tool),) if name is not None
+                name for tool in kept_tools for name in (_get_function_tool_name(tool),) if name is not None
             }
             if not _tool_choice_matches_function_tool(cleaned.get("tool_choice"), function_tool_names):
                 cleaned = {k: v for k, v in cleaned.items() if k != "tool_choice"}
-            return {**cleaned, "tools": function_tools}
+            return {**cleaned, "tools": kept_tools}
         return {k: v for k, v in cleaned.items() if k not in ("tool_choice", "parallel_tool_calls")}
 
     def transform_request(

@@ -15,7 +15,7 @@ import { cn } from "@/lib/cva.config";
 import { productNames } from "@/i18n/untranslated/productNames";
 
 const LOGO_CLASS_NAME =
-  "h-5 w-auto max-w-[150px] object-contain group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6";
+  "h-5 w-auto max-w-[190px] object-contain group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6";
 
 function bundledLogoSrc(baseUrl: string, { dark, monogram }: { dark: boolean; monogram: boolean }): string {
   const query = [dark && "theme=dark", monogram && "variant=monogram"].filter(Boolean).join("&");
@@ -25,7 +25,7 @@ function bundledLogoSrc(baseUrl: string, { dark, monogram }: { dark: boolean; mo
 export function SidebarBrand({
   accessToken,
   homeHref = uiHref(""),
-  homeLabel = "LiteLLM home",
+  homeLabel = "Shihao Router home",
 }: {
   accessToken: string | null;
   homeHref?: string;
@@ -43,7 +43,7 @@ export function SidebarBrand({
   const reachableDarkLogo = logoUrlDark === erroredDarkLogo ? null : logoUrlDark;
   const darkLogoSrc = reachableDarkLogo || logoUrl || bundledLogoSrc(baseUrl, { dark: true, monogram: collapsed });
   return (
-    <SidebarHeader className="h-14 flex-none border-b border-border p-3 group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-2">
+    <SidebarHeader className="h-14 flex-none border-b border-sidebar-border bg-sidebar p-3 group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-2">
       <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-1">
         <div className="flex min-w-0 items-center gap-2">
           <Link
@@ -64,7 +64,6 @@ export function SidebarBrand({
           {version && (
             <Badge
               variant="outline"
-              render={<a href="https://docs.litellm.ai/release_notes" target="_blank" rel="noopener noreferrer" />}
               className="px-1.5 py-0 font-mono text-[10px] font-medium text-muted-foreground group-data-[collapsible=icon]:hidden"
             >
               v{version}

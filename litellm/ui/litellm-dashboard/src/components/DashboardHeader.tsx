@@ -40,11 +40,13 @@ export function DashboardHeader({
     window.location.href = `${getLoginUrl()}?worker=${encodeURIComponent(workerId)}`;
   };
   return (
-    <header className="@container h-14 shrink-0 border-b border-border bg-background px-3 sm:px-5">
+    <header className="@container h-14 shrink-0 border-b border-border/80 bg-background/90 px-3 backdrop-blur-sm sm:px-5">
       <div className="flex h-full items-center gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {navigationTrigger}
-          <h1 className="truncate text-sm font-medium">{pageTitle ?? term(title)}</h1>
+          <h1 className="font-brand truncate text-sm font-semibold tracking-tight text-foreground">
+            {pageTitle ?? term(title)}
+          </h1>
         </div>
         {workspace === "gateway" && (
           <CommandPaletteTrigger className="hidden w-56 @min-[640px]:flex @min-[1000px]:w-80" />

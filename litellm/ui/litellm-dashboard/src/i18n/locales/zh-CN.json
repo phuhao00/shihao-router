@@ -8781,7 +8781,7 @@
         "telemetry": "遥测",
         "customers": "$t(customerPortal.entities.organizations)"
       },
-      "homeLink": "LiteLLM 首页"
+      "homeLink": "Shihao Router 首页"
     },
     "pageDescriptions": {
       "home": "查看用量概览、最新发布和博客动态",
@@ -9167,10 +9167,10 @@
     },
     "form": {
       "title": "登录",
-      "subtitle": "登录 LiteLLM 管理 UI。",
+      "subtitle": "登录 Shihao Router。",
       "defaultCredentials": {
         "title": "默认登录凭据",
-        "body": "默认情况下，用户名为 <username/>，密码为您设置的 LiteLLM Proxy<masterkey/>。",
+        "body": "默认情况下，用户名为 <username/>，密码为您设置的 Shihao Router <masterkey/>。",
         "help": "需要设置 UI 凭据或 SSO？<docs>请查看文档</docs>。"
       },
       "worker": {
